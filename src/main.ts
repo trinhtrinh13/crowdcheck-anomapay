@@ -77,6 +77,7 @@ function render() {
     if (r.unusual) tips.push("The exact amount is unusual, so it is easier to recognise. A round amount is more common.");
     if (r.twins.length) tips.push(`${r.twins.length === 1 ? "One public" : `${r.twins.length} public`} ${direction === "withdraw" ? "deposit" : "withdrawal"}${r.twins.length === 1 ? "" : "s"} of exactly this amount happened in the last ${state.windowMinutes} minutes. A watcher may link them.`);
     if (state.windowMinutes > 0 && state.moves[symbol].length === 0) tips.push(`No public ${symbol} deposits or withdrawals in the last ${state.windowMinutes} minutes, so yours would be the only one in that stretch.`);
+    if (state.windowMinutes === 0) tips.push("Recent deposits and withdrawals could not be read, so this check leaves them out.");
     if (direction === "withdraw") tips.push("Withdrawing to a wallet people already know as yours shows them the money arriving.");
     else tips.push("After depositing, pay people inside AnomaPay instead of withdrawing the same amount again.");
   }

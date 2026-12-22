@@ -35,11 +35,13 @@ const abi = parseAbi([
 ]);
 /** The free endpoint refuses logs older than about 10,000 blocks. */
 const WINDOW = 9_000n;
+const LAG = 10n;
 const symbols = Object.keys(TOKENS) as Symbol[];
 
 export async function readPool(rpc = RPC): Promise<PoolState> {
   const client = createPublicClient({ transport: http(rpc, { timeout: 15_000, retryCount: 2 }) });
-  const head = await client.getBlock();
+  // Nodes behind the endpoint differ by a few blocks, so read slightly behind the newest one.
+  const head = await client.getBlock({ blockNumber: (await client.getBlockNumber()) - LAG });
   const at = { blockNumber: head.number };
   const [paused, ...balances] = await Promise.all([
     client.readContract({ address: ADAPTER, abi, functionName: "paused", ...at }),
