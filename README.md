@@ -6,6 +6,8 @@ Entry for the BNB Chain Privacy Hackathon, AnomaPay track (Onchain Privacy Made 
 
 ![CrowdCheck showing a 500 USDT withdrawal against the live pool](docs/screenshot.png)
 
+[Try it](https://trinhtrinh13.github.io/crowdcheck-anomapay/) · [65-second video](https://trinhtrinh13.github.io/crowdcheck-anomapay/crowdcheck-pitch.mp4)
+
 ## Why
 
 Payments inside AnomaPay hide sender, receiver and amount. The doors do not: a deposit or withdrawal is a public event with a wallet address and an exact amount. On 22 December 2026 the BNB Chain pool held 1,827.62 USDT, so a 500 USDT withdrawal was 27% of it. People should know that before they press the button.
