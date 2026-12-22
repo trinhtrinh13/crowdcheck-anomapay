@@ -1,0 +1,30 @@
+:root{--sun:#f5c518;--ink:#17130a;--paper:#fffdf5;--red:#d3260f;--deep:#17130a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif}
+header,section{padding-inline:max(20px,calc((100vw - 1160px)/2))}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-block:16px;background:var(--sun);font-size:16px}
+header b{font-size:20px}
+h1,h2{margin:0;line-height:1.05;letter-spacing:-.02em}h1{font-size:clamp(34px,5vw,54px)}h2{font-size:28px;margin-bottom:12px}
+p{margin:12px 0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.stage{background:var(--sun);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;padding-block:28px 40px;align-items:end}
+figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin-top:12px;font-weight:600}
+.who{fill:var(--ink)}.who.me{fill:var(--red)}
+fieldset{border:0;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap}legend,.row label,.address label{font-weight:600;padding:0;margin-bottom:6px}
+fieldset label{cursor:pointer}fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;padding:10px 22px;border:2px solid var(--ink)}fieldset label+label span{border-left:0}
+input:checked+span{background:var(--ink);color:var(--sun)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:0 10px;margin-top:18px}
+input,select,textarea,button{font:inherit;color:inherit}
+.row input,.row select,textarea{width:100%;min-height:54px;padding:8px 14px;border:2px solid var(--ink);background:var(--paper);border-radius:0}
+.row input{font-size:26px;font-weight:600}textarea{font-size:16px;overflow-wrap:anywhere;display:block}
+#err{min-height:1.5em;margin:6px 0 0;font-weight:600}
+.verdict{padding-block:36px;background:var(--deep);color:var(--paper)}
+.verdict h2{font-size:clamp(30px,4.4vw,48px)}.verdict ul{margin:16px 0 0;padding-left:1.2em;max-width:70ch}.verdict li{margin:8px 0}
+.verdict.exposed,.verdict.impossible{background:var(--red);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-block:44px}.two ul{margin:0;padding-left:1.2em}.two li{margin:8px 0}
+.address{background:#f3ead0;padding-block:44px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button,.go{min-height:48px;padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:none;color:var(--ink)}
+.how{padding-block:44px 60px}#proof{overflow-wrap:anywhere;font-size:16px}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px}.verdict :focus-visible{outline-color:#fff}
+@media(max-width:760px){.stage,.two{grid-template-columns:minmax(0,1fr);gap:24px}}

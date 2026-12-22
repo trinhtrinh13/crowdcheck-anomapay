@@ -1,0 +1,24 @@
+{
+  "name": "crowdcheck-anomapay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test test/*.test.ts",
+    "live": "node scripts/live-check.ts"
+  },
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "^2.0.1",
+    "@fontsource/familjen-grotesk": "^5.3.1",
+    "viem": "^2.58.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

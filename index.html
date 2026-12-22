@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://bsc-rpc.publicnode.com ws://localhost:*">
+<title>CrowdCheck for AnomaPay</title>
+<meta name="description" content="See whether your AnomaPay deposit or withdrawal blends into the live shielded pool on BNB Chain before you make it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5c518'/%3E%3Ccircle cx='16' cy='10' r='5'/%3E%3Cpath d='M6 30c0-9 4-13 10-13s10 4 10 13z'/%3E%3C/svg%3E">
+</head>
+<body>
+<header><b>CrowdCheck</b><span id="live" role="status">Reading BNB Chain…</span></header>
+<main>
+  <section class="stage">
+    <div class="ask">
+      <h1>Is the crowd big enough to hide you?</h1>
+      <p>AnomaPay hides payments inside its pool. Going in or out is still public. Check your amount against the real pool first.</p>
+      <form id="form">
+        <fieldset><legend>I want to</legend>
+          <label><input type="radio" name="dir" value="withdraw" checked><span>Withdraw</span></label>
+          <label><input type="radio" name="dir" value="deposit"><span>Deposit</span></label>
+        </fieldset>
+        <div class="row">
+          <label for="amount">Amount</label><label for="token">Token</label>
+          <input id="amount" inputmode="decimal" autocomplete="off" value="500" aria-describedby="err">
+          <select id="token"><option>USDT</option><option>USDC</option><option>ETH</option></select>
+        </div>
+        <p id="err" role="alert"></p>
+      </form>
+    </div>
+    <figure><svg id="crowd" viewBox="0 0 500 336" role="img"></svg><figcaption id="cap"></figcaption></figure>
+  </section>
+  <section class="verdict" id="verdict" aria-live="polite"></section>
+  <section class="two">
+    <div><h2>What everyone can see</h2><ul id="seen"></ul></div>
+    <div><h2>What stays hidden</h2><p>Once funds are in the pool, a payment to another AnomaPay user hides the sender, the receiver and the amount from people watching the chain. If the other person can take a payment inside AnomaPay, you do not need to withdraw at all.</p><p>AnomaPay's own proving and transaction services do process transaction data. <a href="https://docs.anoma.net/anoma-pay-privacy-guarantees">Read Anoma's privacy guarantees</a>.</p></div>
+  </section>
+  <section class="address">
+    <h2>Staying inside? Check the Pay Address</h2>
+    <p>A Pay Address carries a checksum, so one wrong character shows. This runs in your browser with the AnomaPay SDK. The address is not sent anywhere.</p>
+    <label for="pay">Pay Address</label>
+    <textarea id="pay" rows="3" spellcheck="false" autocomplete="off"></textarea>
+    <div class="acts"><button type="button" id="check">Check address</button><button type="button" id="sample" class="alt">Fill in a throwaway example</button></div>
+    <p id="payout" role="status"></p>
+    <a class="go" href="https://anomapay.app">Open AnomaPay</a>
+  </section>
+  <section class="how">
+    <h2>How the answer is worked out</h2>
+    <p>The page reads the token balance of AnomaPay's forwarder contract, which holds the pool. Your share is your amount divided by that balance. From 25% we say exposed, from 5% thin, below that it blends. These lines are our rule of thumb, not an Anoma standard.</p>
+    <p><b>A big pool is not proof of a big crowd.</b> One person could own most of it, and the chain does not reveal how many people are inside. Read the share as the best case. Timing and habits can also link you.</p>
+    <p id="proof"></p>
+  </section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
